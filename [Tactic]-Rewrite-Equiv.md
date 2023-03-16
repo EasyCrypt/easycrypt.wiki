@@ -13,8 +13,7 @@ Program variables used in `argsl` and `resl` will come from `{s}`, and `argsr` a
 
 ## Operation
 
-When a goal's conclusion is a pRHL statement judgement, with post condition P and pre condition Q, relating two programs A and B, generate up to four subgoals:
-* Two trivial subgoals, one for each side, P implies conjunction of P and the existence of variables for copied memory.
+When a goal's conclusion is a pRHL statement judgement, with post condition P and pre condition Q, relating two programs A and B, generate up to two subgoals:
 * A pRHL statement judgement between A and `resl <@ M.f(argsl);` with a minimal pre-condition on equality of program variables and all {1} sided formulae from P, and minimal post-condition on equality of program variables. This will be produced in cases where `inline *; auto.` will not prove equivalence between the two programs.
 * Same as above but for B, and `resr <@ M.f(argsr);` using {2} sided formulae.
 
@@ -133,27 +132,10 @@ if (s) {                   (2--)  w <$ dst
 post = y{1} + x{1} = y{2} + x{2} - z{2}
 ```
 
-Now, we are in a position to call `rewrite equiv [{1} doubleSample (s) y (b) y].`. In this case, we receive three subgoals
+Now, we are in a position to call `rewrite equiv [{1} doubleSample (s) y (b) y].`. In this case, we receive a single subgoal
 
 ```
-Current goal (remaining: 3)
-
-Type variables: <none>
-
-------------------------------------------------------------------------
-forall &1 &2,
-  b{2} = true /\ x{2} = 2 /\ z{2} = 1 /\ s{1} = true /\ x{1} = 1 =>
-  exists (s0 : bool) (x0 y0 : int),
-   (s{1} = s0 /\
-    x{1} = x0 /\
-    y{1} = y0 /\ x{1} = x0 /\ (s{1} = true /\ x{1} = 1) /\ s{1} = s0) /\
-    b{2} = true /\ x{2} = 2 /\ z{2} = 1 /\ s0 = true /\ x0 = 1
-```
-
-Which discharges with `by move=> &1 &2 P; exists s{1} x{1} y{1}; move: P.`.
-
-```
-Current goal (remaining: 2)
+Current goal
 
 Type variables: <none>
 
@@ -175,25 +157,4 @@ if (s) {                   (2--)  y0 <$ dst
 post = ={y, x}
 ```
 
-Which discharges with `by sim.`.
-
-```
-Current goal
-
-Type variables: <none>
-
-------------------------------------------------------------------------
-forall &1 &2,
-  b{2} = true /\ x{2} = 2 /\ z{2} = 1 /\ s{1} = true /\ x{1} = 1 =>
-  exists (b0 : bool) (x0 y0 z0 : int),
-    (b0 = true /\ x0 = 2 /\ z0 = 1 /\ s{1} = true /\ x{1} = 1) /\
-    b{2} = b0 /\
-    x{2} = x0 /\
-    z{2} = z0 /\
-    y{2} = y0 /\
-    x{2} = x0 /\
-    z{2} = z0 /\ (b{2} = true /\ x{2} = 2 /\ z{2} = 1) /\ b{2} = b0
-```
-
-Which discharges with `by move=> &1 &2 P; exists b{2} x{2} y{2} z{2}; move: P.`.
-
+Which discharges with `sim.`.

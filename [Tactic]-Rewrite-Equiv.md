@@ -15,7 +15,9 @@ Program variables used in `argsl` and `resl` will come from `{s}`, and `argsr` a
 
 When a goal's conclusion is a pRHL statement judgement, with post condition P and pre condition Q, relating two programs A and B, generate up to two subgoals:
 * A pRHL statement judgement between A and `resl <@ M.f(argsl);` with a minimal pre-condition on equality of program variables and all {1} sided formulae from P, and minimal post-condition on equality of program variables. This will be produced in cases where `inline *; auto.` will not prove equivalence between the two programs.
-* Same as above but for B, and `resr <@ M.f(argsr);` using {2} sided formulae.
+* Same as above but for B, and `resr <@ M.g(argsr);` using {2} sided formulae.
+
+This gives the appearance of "rewriting" the (inlined) code of `M.f` into the (inlined) code of `M.g`.
 
 ## Example
 

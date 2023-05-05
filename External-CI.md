@@ -15,6 +15,7 @@ Maybe, but perhaps best as Formosa/Jasmin:
 Maybe, after some effort:
 - KMS: 
 - Yao's Garbled Circuits: 
+- CMAC: 
 - Kyber security (CPA) + FO: 
 - CV2EC: 
 

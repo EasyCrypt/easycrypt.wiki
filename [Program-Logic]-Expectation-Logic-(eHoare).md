@@ -8,7 +8,7 @@ eHoare is a program logic to bound the expectation of
 The tactics work almost exactly as standard (possibilistic) Hoare tactics, except ...
 
 ```
-blah    blih
+blaaaah    blih
 ------------
     bloh
 ```

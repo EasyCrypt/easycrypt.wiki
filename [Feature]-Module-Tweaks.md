@@ -30,12 +30,12 @@ module N = M with {
 There are two types of procedure updates:
 - Statement updates:
     + `cp -` : delete the statement at code-position `cp`
-    + `cp + { s }` : add the statement `s` *after code-position `cp`
-    + `cp - { s }` : add the statement `s` *before code-position `cp`
+    + `cp + { s }` : add the statement `s` *after* code-position `cp`
+    + `cp - { s }` : add the statement `s` *before* code-position `cp`
     + `cp ~ { s }` : change the statement `s` at code-position `cp`
 - Condition updates:
-    + `cp - .` : collapse a conditional at code-position `cp` to it's *true branch
-    + `cp - ?` : collapse a conditional at code-position `cp` to it's *false branch
+    + `cp - .` : collapse a conditional at code-position `cp` to it's *true* branch
+    + `cp - ?` : collapse a conditional at code-position `cp` to it's *false* branch
     + `cp ~ (e)` : change the condition of the conditional at code-position `cp` to `e`
     + `cp + (e)` : introduce an if statement with condition `e` after code-position `cp` with the true branch containing the rest of the block.
 

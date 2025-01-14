@@ -1,8 +1,3 @@
-# **WORK IN PROGRESS**
-This feature is still under development and is not available in `main`, please see the [PR](https://github.com/EasyCrypt/easycrypt/pull/661) for details.
-
-***
-
 Module tweaks is a feature that allows one to make small changes to previously defined modules.
 
 # Syntax

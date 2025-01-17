@@ -31,8 +31,11 @@ There are two types of procedure updates:
 - Condition updates:
     + `cp - .` : collapse a conditional at code-position `cp` to it's *true* branch
     + `cp - ?` : collapse a conditional at code-position `cp` to it's *false* branch
+    + `cp - #C.` : collapse a match at code-position `cp` to the *C* constructor branch
     + `cp ~ (e)` : change the condition of the conditional at code-position `cp` to `e`
     + `cp + (e)` : introduce an if statement with condition `e` after code-position `cp` with the true branch containing the rest of the block.
+
+_**Note**: Updates are applied one after the other, from bottom to top. Listing changes in chronological order is simplest way to apply updates safely._
 
 # Code-Positions
 

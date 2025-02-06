@@ -14,6 +14,8 @@ There are two types of core positions:
 For specifying the instruction type, there are the following options:
 - `<-`: assignment
 - `x<-`: assignment to variable `x`
+- `^()<-`: assignment to a tuple
+- `^(x)<-`: assignment to a tuple that contains the variable `x`
 - `<$`: sampling
 - `x<$`: sampling to variable `x`
 - `<@`: procedure call
@@ -42,6 +44,7 @@ if (y = 0) {
   end;
 } else {
   z <- 3;
+  (x, y) <- (1,0);
 }
 z <- x + z;
 ```
@@ -57,6 +60,8 @@ Let's evaluate some code positions.
 - `^ if` = `if (y = 0) ...`
 - `^ if?1` = `z <- 3;`
 - `^ if?^ z<-` = `z <- 3;`
+- `^ if?^ ()<-` = `(x, y) <- (1,0);`
+- `^ if?^ (y)<-` = `(x, y) <- (1,0);`
 - `^ if.^ match#Some.1` = `z <- 2;`
 - `^ if.^ match#None.^ <-` = `z <- 1;`
 - `^ if.^ <@ & 1 #Some.^ z<-` = `z <- 2;`

@@ -24,6 +24,13 @@ For specifying the instruction type, there are the following options:
 - `while`: while statement
 - `match`: match statement
 
+## Code Position Ranges
+
+To select a block of code you can use a range of code positions.
+There are two flavours:
+1. Explicit `[cp .. cp]` : specify the start and end of the block with two code positions. These must delimit the same block.
+2. Relative `[cp - c1p & x]` : specify the start of the block with a code position and the end with a core position `c1p`, with optional offset `x`, that is relative to the start position. This will always delimit the same code block.
+
 ## Example
 
 Consider the following meaningless code:
@@ -65,3 +72,5 @@ Let's evaluate some code positions.
 - `^ if.^ match#Some.1` = `z <- 2;`
 - `^ if.^ match#None.^ <-` = `z <- 1;`
 - `^ if.^ <@ & 1 #Some.^ z<-` = `z <- 2;`
+- `[^ x<- .. ^ x<-{2}]` = `x <- 2; y <$ {0,1};x <- x + y;`
+- `[^ x<- - ^ x<-]` = `x <- 2; y <$ {0,1};x <- x + y;`

@@ -10,6 +10,9 @@ module N = M with {
   var x, y, z : t
   var a, b : s
 
+  (* remove module variables (they can no longer be referenced using code positions) *)
+  - var f, g
+
   (* update procedures *)
   proc f [
     (* introduce new local variables *)
@@ -24,16 +27,18 @@ module N = M with {
 
 There are two types of procedure updates:
 - Statement updates:
-    + `cp -` : delete the statement at code-position `cp`
-    + `cp + { s }` : add the statement `s` *after* code-position `cp`
-    + `cp - { s }` : add the statement `s` *before* code-position `cp`
-    + `cp ~ { s }` : change the statement `s` at code-position `cp`
+    + `cp -` : delete the statement(s) at code-position (or code-position range) `cp`
+    + `cp  + { s }` : add the statement `s` *after* code-position `cp`
+    + `cp + ^ { s }` : add the statement `s` *before* code-position `cp`
+    + `cp ~ { s }` : change the statement(s) `s` at code-position (or code-position range) `cp`
 - Condition updates:
     + `cp - .` : collapse a conditional at code-position `cp` to it's *true* branch
     + `cp - ?` : collapse a conditional at code-position `cp` to it's *false* branch
     + `cp - #C.` : collapse a match at code-position `cp` to the *C* constructor branch
     + `cp ~ (e)` : change the condition of the conditional at code-position `cp` to `e`
-    + `cp + (e)` : introduce an if statement with condition `e` after code-position `cp` with the true branch containing the rest of the block.
+    + `cp + (e)` : introduce an if statement with condition `e` around the code-position *after* (or *excluding* start of code-position range) `cp` with the true branch the statement (or block).
+    + `cp + (e)` : introduce an if statement with condition `e` around the code-position *at* (or *including* start of code-position range) `cp` with the true branch the statement (or block).
+
 
 _**Note**: Updates are applied one after the other, from bottom to top. Listing changes in chronological order is simplest way to apply updates safely._
 

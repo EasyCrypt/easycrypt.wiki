@@ -46,4 +46,4 @@ For more detail on the structure of code positions, see [here](https://github.co
 
 # More
 
-For more examples see: [tests/fine-grained-module-defs.ec](https://github.com/EasyCrypt/easycrypt/tree/fine-grained-module-defs/tests/fine-grained-module-defs.ec)
+For more examples see: [tests/fine-grained-module-defs.ec](https://github.com/EasyCrypt/easycrypt/tree/main/tests/fine-grained-module-defs.ec)

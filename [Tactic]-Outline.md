@@ -15,18 +15,18 @@ The first case captures a more precise inverse to `inline` whereas the second pe
 ## Statement outlining
 This variation is much more general, allowing you to replace one program slice with another.
 
-A call with this tactic will result in two goals: one requiring a proof that replacement is valid (often will be automatically discharged), and another that continues with the original goal but with the replacement performed.
+A call with this tactic will result one goal: the original goal but with the replacement performed. It will fail if the replacement code cannot be shown equivalent to the original via the simple tactic chain: `by inline; sim; auto => />.`.
 
 # Syntax
-Procedure outlining: `outline {m} [s - e] lv? <@ M.foo`
+Procedure outlining: `outline {m} cp(r) ~? M.foo`
 
-Statement outlining: `outline {m} [s - e] { s1; s2; ... }`
+Statement outlining: `outline {m} cp(r) by { s1; s2; ... }`
 
 where
  - _m_: 1 or 2
- - _s_, _e_: code position - when _s_ = _e_, one can use `[s]` instead of `[s-s]`
+ - _cp(r)_ : a code position or a code position range (See [Code Positions](https://github.com/EasyCrypt/easycrypt/wiki/Code-Positions)) specifying the block of statements to outline.
+ - _~?_ : optionally `~`, where if `~` is present the second variant of procedure matching is used to allow for local variable recovery.
  - _M.foo_: path to procedure
- - _lv_: a left-value
 
 # Permitted contexts
 pRHL judgements
@@ -51,9 +51,9 @@ k) y <$ dt';
 l) ...
 ```
 
-This is almost an inline of `sample`, however we are missing the return statement. Fortunately, since the return is just a tuple of variables, we can provide `(x, y)` as a left-value to `outline` to compactly represent the reassignment and destruction of the result.
+This is almost an inline of `sample`, however we are missing the return statement. Fortunately, since the return is just a tuple of variables, we can use the `~` option with `outline` to enable this .
 
-So the tactic call would be `outline {1} [j-k] (x,y) <@ sample`, leaving us with
+So the tactic call would be `outline {1} [j-k] ~ sample`, leaving us with
 ```
 i) ...
 j) (x, y) <@ sample(dt');

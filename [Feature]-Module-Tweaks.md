@@ -37,7 +37,7 @@ There are two types of procedure updates:
     + `cp - #C.` : collapse a match at code-position `cp` to the *C* constructor branch
     + `cp ~ (e)` : change the condition of the conditional at code-position `cp` to `e`
     + `cp + (e)` : introduce an if statement with condition `e` around the code-position *after* (or *excluding* start of code-position range) `cp` with the true branch the statement (or block).
-    + `cp + (e)` : introduce an if statement with condition `e` around the code-position *at* (or *including* start of code-position range) `cp` with the true branch the statement (or block).
+    + `cp + ^ (e)` : introduce an if statement with condition `e` around the code-position *at* (or *including* start of code-position range) `cp` with the true branch the statement (or block).
 
 
 _**Note**: Updates are applied one after the other, from bottom to top. Listing changes in chronological order is simplest way to apply updates safely._

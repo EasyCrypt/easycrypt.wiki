@@ -4,7 +4,8 @@ EasyCrypt now aims to release every 6 weeks, although we may skip some releases 
 
 The "correct" release process is to:
 1. create an annotated tag, then
-2. create a release from it using GitHub's release UI.
+2. create a release from it using GitHub's release UI, then
+3. move the latest branch to point to the newest release.
 
 ## Creating an annotated tag
 
@@ -25,10 +26,20 @@ Go [here](https://github.com/EasyCrypt/easycrypt/releases/new), and:
 6. Click "Publish release"
 7. Bask
 
-## Because you messed it up, how do you fix it
+### Since you messed it up, here is how you fix it
 
 Most likely, you messed it up and are prevented from basking by the fact that you did not create the tag as an annotated tag before publishing a release from it, and asked GitHub to create a tag instead. To fix it, first *make sure that `git push -f` will not do anything other than overwrite the tag* (make a fresh clone of the repo if necessary):
 1. `git pull ryyyy.mm`
 2. `git tag -f -a ryyyy.mm -m "Release yyyy.mm"`
 3. `git push -f --tags`
 4. Bask for real
+
+## Updating the `latest` branch
+
+The following should do the trick, since we keep our history linear-ish.
+
+```
+git checkout latest
+git rebase ryyyy.mm
+git push
+```

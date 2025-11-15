@@ -13,7 +13,7 @@ Making sure you are on `main`, and up to date with the GitHub `main`, run:
 
 `git tag -a ryyyy.mm -m "Release yyyy.mm"`
 
-then `git push --tags`.
+then `git push origin refs/tags/ryyyy.mm` (assuming the GitHub remote is `origin`).
 
 ## Creating the release
 

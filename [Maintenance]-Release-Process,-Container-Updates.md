@@ -5,7 +5,8 @@ EasyCrypt now aims to release every 6 weeks, although we may skip some releases 
 The "correct" release process is to:
 1. [create an annotated tag](https://github.com/EasyCrypt/easycrypt/wiki/%5BMaintenance%5D-Release-Process,-Container-Updates#creating-an-annotated-tag), then
 2. [create a release from it](https://github.com/EasyCrypt/easycrypt/wiki/%5BMaintenance%5D-Release-Process,-Container-Updates#creating-the-release) using GitHub's release UI, then
-3. [move the `release` branch](https://github.com/EasyCrypt/easycrypt/wiki/%5BMaintenance%5D-Release-Process,-Container-Updates#updating-the-latest-branch) forward to point to the newest release.
+3. [move the `release` branch](https://github.com/EasyCrypt/easycrypt/wiki/%5BMaintenance%5D-Release-Process,-Container-Updates#updating-the-latest-branch) forward to point to the newest release, then
+4. consider bumping prover versions for provers present in the `build-box` immediately after release (letting the release settle first), to force progress on maintained proofs.
 
 ## Creating an annotated tag
 

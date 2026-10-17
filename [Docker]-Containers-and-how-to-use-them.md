@@ -1,9 +1,9 @@
 Our CI produces the following Docker containers, also usable via podman and other compatible container runtimes:
 - `ec-base-box` (on `main`, `release` and release tags): not for use by end users
-- `ec-build-box` (on `main`, `release` and release tags): contains all dependencies for EasyCrypt, as well as a variety of solvers:
-  + Alt-Ergo: 2.4.x, 2.5.x, 2.6.x
-  + Z3: 4.8.x, 4.12.x, 4.13.x, 4.14.x, 4.15.x
-  + CVC5: 1.3.x
+- `ec-build-box` (on `main`, `release` and release tags): contains all dependencies for EasyCrypt, as well as a variety of solvers (essentially, every minor that can conveniently be installed):
+  + Alt-Ergo: 2.5, 2.6
+  + Z3: 4.8, 4.12, 4.13, 4.14, 4.15, 4.16, 5.0, 5.1, 5.3
+  + CVC5: 1.3,1.4 
   + CVC4: 1.8
 - `ec-formosa-box` (on `main`, `release` and release tags): the same as `ec-build-box` with dependencies for the current Jasmin release in addition.
 - `ec-test-box` (on `release` and release tags): the same as `ec-build-box` with EasyCrypt installed and configured to use all installed solvers.
